@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senyum Studio — VO, Remotion & Canva Workflow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 antialiased selection:bg-amber-200 selection:text-slate-900">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-xs font-medium text-white shadow-lg">
+    <svg class="h-4 w-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span id="toastText">Tersalin</span>
+  </div>
+
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="14" rx="2"/>
+            <path d="M8 20h8M12 18v2M10 9l5 3-5 3V9z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-sm font-bold tracking-tight text-slate-900">Senyum Content Studio</p>
+          <p class="text-[11px] font-medium text-slate-500">Yayasan Senyum Bali • One-Stop VO, Remotion MP4 & Canva Brief</p>
+        </div>
+      </div>
+      <span class="hidden rounded-full border border-amber-300/70 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-900 sm:inline-block">
+        azizrizalc / senyum-content-studio
+      </span>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-7 sm:px-6">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <section class="lg:col-span-4">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:sticky lg:top-20">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Parameter Produksi</h2>
+          <p class="mt-1 text-xs text-slate-500">Buat naskah VO, adegan maskot, suara VO, dan render MP4 dari satu tempat.</p>
+
+          <div class="mt-5 space-y-4">
+            <div>
+              <label class="mb-1.5 block text-xs font-semibold text-slate-700">Pilar Konten</label>
+              <select id="pilar" class="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm font-medium text-slate-800">
+                <option value="Cerita Perubahan Pasien (Impact Story)">Cerita Pasien & Dampak</option>
+                <option value="Edukasi Bibir Sumbing & Perawatan">Edukasi Medis & Perawatan</option>
+                <option value="Ajakan Donasi & Dukungan Operasi">Fundraising & Dukungan</option>
+                <option value="Transparansi Program & Relawan">Program & Kegiatan Tim</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="mb-1.5 block text-xs font-semibold text-slate-700">Durasi Video Target</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-val="35" class="durasi-btn rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700">35s</button>
+                <button type="button" data-val="45" class="durasi-btn active rounded-xl border border-slate-900 bg-slate-900 py-2 text-xs font-bold text-white">45s</button>
+                <button type="button" data-val="60" class="durasi-btn rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700">60s</button>
+              </div>
+              <input type="hidden" id="durasi" value="45" />
+            </div>
+
+            <div>
+              <label class="mb-1.5 block text-xs font-semibold text-slate-700">Bahasa VO & Caption</label>
+              <select id="bahasa" class="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm font-medium text-slate-800">
+                <option value="Bahasa Indonesia (VO) + Bilingual Caption (ID & EN)">VO ID + Caption Bilingual</option>
+                <option value="Bahasa Indonesia (VO & Caption)">Full Bahasa Indonesia</option>
+                <option value="Bahasa Inggris (VO & Caption untuk Ekspat/Donor Asing)">Full Bahasa Inggris</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="mb-1.5 block text-xs font-semibold text-slate-700">Fokus Topik / Catatan</label>
+              <textarea id="topik" rows="3" placeholder="Contoh: Perjalanan operasi pertama pasien anak dari Karangasem..."
+                class="w-full rounded-xl border border-slate-300 bg-slate-50/60 p-3 text-sm text-slate-800"></textarea>
+            </div>
+
+            <button id="btnGen" onclick="generateAll()"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-amber-400 disabled:opacity-50">
+              <span>Buat Paket Konten</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="lg:col-span-8">
+        <div id="emptyState" class="flex min-h-[420px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+          <h3 class="text-base font-bold text-slate-800">Siap Mulai Produksi</h3>
+          <p class="mt-1 max-w-md text-xs text-slate-500">
+            Klik <strong>Buat Paket Konten</strong> di panel kiri untuk menghasilkan naskah VO, adegan maskot, suara VO Gemini, panduan Canva, dan render MP4.
+          </p>
+        </div>
+
+        <div id="loading" class="hidden space-y-4">
+          <div class="animate-pulse rounded-2xl border border-slate-200 bg-white p-6">
+            <div class="h-4 w-36 rounded bg-slate-200"></div>
+            <div class="mt-3 h-6 w-3/4 rounded bg-slate-200"></div>
+            <div class="mt-4 h-24 w-full rounded-xl bg-slate-100"></div>
+          </div>
+        </div>
+
+        <div id="output" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-5">
+            <div>
+              <span id="outBadge" class="inline-block rounded-md bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white"></span>
+              <h2 id="outJudul" class="mt-2 text-lg font-extrabold text-slate-900"></h2>
+            </div>
+            <button onclick="downloadRemotionJson()"
+              class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-50">
+              Unduh Props JSON
+            </button>
+          </div>
+
+          <!-- 1. VO & Render MP4 -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <div class="mb-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-xs font-extrabold text-amber-900">1</span>
+                <h3 class="text-sm font-bold text-slate-900">Naskah VO, Suara Gemini & Render MP4</h3>
+              </div>
+              <button onclick="copyEl('outVO', 'Naskah VO disalin')" class="rounded-lg border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                Salin VO
+              </button>
+            </div>
+            <p id="outVO" class="whitespace-pre-wrap rounded-xl border border-slate-200/70 bg-slate-50 p-4 text-sm leading-relaxed text-slate-800"></p>
+
+            <div class="mt-4 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
+              <select id="voiceSelect" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700">
+                <option value="Kore">Suara VO: Kore (Hangat & Jernih)</option>
+                <option value="Aoede">Suara VO: Aoede (Ramah & Lembut)</option>
+                <option value="Puck">Suara VO: Puck (Ceria & Enerjik)</option>
+              </select>
+
+              <button id="btnTTS" onclick="generateVoiceOver()"
+                class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white transition hover:bg-slate-800">
+                1. Generate Audio VO
+              </button>
+
+              <button id="btnRender" onclick="startCloudRender()" disabled
+                class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-40">
+                2. Render & Download MP4
+              </button>
+            </div>
+
+            <div id="audioBox" class="mt-3 hidden rounded-xl bg-amber-50/70 p-3">
+              <p class="mb-1.5 text-[11px] font-bold uppercase text-amber-900">Preview Audio Voice Over</p>
+              <audio id="voPlayer" controls class="h-9 w-full"></audio>
+            </div>
+
+            <div id="renderStatusBox" class="mt-3 hidden rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs">
+              <p id="renderStatusText" class="font-semibold text-emerald-900">Menyiapkan render video...</p>
+              <a id="downloadMp4Link" href="#" target="_blank"
+                class="mt-2 hidden inline-block rounded-lg bg-emerald-700 px-4 py-2 font-bold text-white hover:bg-emerald-800">
+                Download Video MP4
+              </a>
+            </div>
+          </div>
+
+          <!-- 2. Storyboard Maskot -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <div class="mb-3 flex items-center gap-2">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-xs font-extrabold text-white">2</span>
+              <h3 class="text-sm font-bold text-slate-900">Storyboard Adegan & Pose Maskot (Remotion)</h3>
+            </div>
+            <div id="outScenes" class="space-y-2.5"></div>
+          </div>
+
+          <!-- 3. Panduan Canva -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <div class="mb-3 flex items-center gap-2">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-xs font-extrabold text-emerald-900">3</span>
+              <h3 class="text-sm font-bold text-slate-900">Panduan Desain Canva</h3>
+            </div>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div class="rounded-xl bg-slate-50 p-3.5">
+                <p class="text-[11px] font-bold uppercase text-slate-400">Ukuran & Tipografi</p>
+                <p id="canvaSize" class="mt-1 text-xs font-bold text-slate-900"></p>
+                <p id="canvaFont" class="mt-1 text-xs text-slate-600"></p>
+              </div>
+              <div class="rounded-xl bg-slate-50 p-3.5">
+                <p class="text-[11px] font-bold uppercase text-slate-400">Warna & Elemen Canva</p>
+                <p id="canvaColor" class="mt-1 text-xs font-bold text-slate-900"></p>
+                <p id="canvaKeyword" class="mt-1 text-xs text-slate-600"></p>
+              </div>
+            </div>
+            <div class="mt-3 rounded-xl border border-emerald-200/70 bg-emerald-50/50 p-3.5">
+              <p class="text-[11px] font-bold uppercase text-emerald-800">Langkah Layout di Canva</p>
+              <p id="canvaLayout" class="mt-1 text-xs leading-relaxed text-slate-700"></p>
+            </div>
+          </div>
+
+          <!-- 4. Caption -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <div class="mb-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-slate-200 text-xs font-extrabold text-slate-800">4</span>
+                <h3 class="text-sm font-bold text-slate-900">Caption & Hashtag</h3>
+              </div>
+              <button onclick="copyCaption()" class="rounded-lg border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                Salin Caption
+              </button>
+            </div>
+            <pre id="outCaption" class="whitespace-pre-wrap rounded-xl border border-slate-200/70 bg-slate-50 p-4 font-sans text-sm leading-relaxed text-slate-800"></pre>
+            <p id="outTags" class="mt-2.5 text-xs font-bold text-amber-800"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let latestData = null;
+    let latestAudioBase64 = null;
+
+    document.querySelectorAll(".durasi-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".durasi-btn").forEach(b => {
+          b.className = "durasi-btn rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700";
+        });
+        btn.className = "durasi-btn active rounded-xl border border-slate-900 bg-slate-900 py-2 text-xs font-bold text-white";
+        document.getElementById("durasi").value = btn.dataset.val;
+      });
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2200);
+    }
+
+    async function generateAll() {
+      const btn = document.getElementById("btnGen");
+      btn.disabled = true;
+      latestAudioBase64 = null;
+      document.getElementById("btnRender").disabled = true;
+      document.getElementById("audioBox").classList.add("hidden");
+      document.getElementById("renderStatusBox").classList.add("hidden");
+      document.getElementById("emptyState").classList.add("hidden");
+      document.getElementById("output").classList.add("hidden");
+      document.getElementById("loading").classList.remove("hidden");
+
+      try {
+        const res = await fetch("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            pilar: document.getElementById("pilar").value,
+            durasiTarget: Number(document.getElementById("durasi").value),
+            bahasa: document.getElementById("bahasa").value,
+            topikTambahan: document.getElementById("topik").value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Gagal membuat konten");
+        latestData = data;
+
+        document.getElementById("outBadge").textContent = `DURASI ${data.total_durasi_detik} DETIK • VO + MASKOT`;
+        document.getElementById("outJudul").textContent = data.judul_konsep;
+        document.getElementById("outVO").textContent = data.naskah_vo_lengkap;
+
+        const scBox = document.getElementById("outScenes");
+        scBox.innerHTML = "";
+        data.scenes.forEach(s => {
+          scBox.innerHTML += `
+            <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="rounded-md bg-slate-900 px-2 py-0.5 text-[11px] font-bold text-white">Scene ${s.scene_ke} • ${s.durasi_detik}s</span>
+                <span class="rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">Pose: ${s.pose_maskot}</span>
+                <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-600">Posisi: ${s.posisi_maskot}</span>
+              </div>
+              <p class="mt-2 text-sm font-bold text-slate-900">${s.teks_layar_headline}</p>
+              <p class="mt-1 text-xs text-slate-700"><span class="font-semibold">VO:</span> ${s.teks_subtitle_vo}</p>
+              <p class="mt-1 text-[11px] text-slate-500"><span class="font-semibold">Gerak:</span> ${s.instruksi_animasi}</p>
+            </div>
+          `;
+        });
+
+        document.getElementById("canvaSize").textContent = data.panduan_canva.ukuran_kanvas;
+        document.getElementById("canvaFont").textContent = "Tipografi: " + data.panduan_canva.kombinasi_font;
+        document.getElementById("canvaColor").textContent = "Warna: " + data.panduan_canva.palet_warna_hex;
+        document.getElementById("canvaKeyword").textContent = "Elemen Canva: " + data.panduan_canva.kata_kunci_elemen_canva;
+        document.getElementById("canvaLayout").textContent = data.panduan_canva.panduan_layout_cover;
+
+        document.getElementById("outCaption").textContent = data.caption_ig;
+        document.getElementById("outTags").textContent = data.hashtags;
+
+        document.getElementById("output").classList.remove("hidden");
+      } catch (e) {
+        showToast("Error: " + e.message);
+        document.getElementById("emptyState").classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        document.getElementById("loading").classList.add("hidden");
+      }
+    }
+
+    async function generateVoiceOver() {
+      const voText = document.getElementById("outVO").innerText;
+      if (!voText) return;
+
+      const btn = document.getElementById("btnTTS");
+      btn.disabled = true;
+      btn.textContent = "Membuat suara VO...";
+
+      try {
+        const res = await fetch("/api/tts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text: voText,
+            voiceName: document.getElementById("voiceSelect").value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Gagal membuat VO");
+
+        latestAudioBase64 = data.audioBase64;
+        const player = document.getElementById("voPlayer");
+        player.src = `data:${data.mimeType};base64,${data.audioBase64}`;
+        document.getElementById("audioBox").classList.remove("hidden");
+        document.getElementById("btnRender").disabled = false;
+        showToast("Audio VO siap diputar");
+      } catch (err) {
+        showToast("Error VO: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "1. Generate Audio VO";
+      }
+    }
+
+    async function startCloudRender() {
+      if (!latestData || !latestAudioBase64) return;
+
+      const btn = document.getElementById("btnRender");
+      const statusBox = document.getElementById("renderStatusBox");
+      const statusText = document.getElementById("renderStatusText");
+      const dlLink = document.getElementById("downloadMp4Link");
+
+      btn.disabled = true;
+      statusBox.classList.remove("hidden");
+      dlLink.classList.add("hidden");
+      statusText.textContent = "Mengirim naskah & audio VO ke GitHub Actions...";
+
+      try {
+        const startRes = await fetch("/api/render", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "start",
+            scenes: latestData.scenes,
+            audioBase64: latestAudioBase64
+          })
+        });
+        const startData = await startRes.json();
+        if (!startRes.ok) throw new Error(startData.error || "Gagal memulai render");
+
+        const jobId = startData.jobId;
+        statusText.textContent = "Sedang merender MP4 di cloud (±1–2 menit)...";
+
+        const poll = setInterval(async () => {
+          const checkRes = await fetch("/api/render", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "status", jobId })
+          });
+          const checkData = await checkRes.json();
+
+          if (checkData.status === "completed" && checkData.downloadUrl) {
+            clearInterval(poll);
+            statusText.textContent = "Video MP4 selesai dirender!";
+            dlLink.href = checkData.downloadUrl;
+            dlLink.classList.remove("hidden");
+            btn.disabled = false;
+            showToast("MP4 siap diunduh");
+          }
+        }, 8000);
+      } catch (err) {
+        statusText.textContent = "Render gagal: " + err.message;
+        btn.disabled = false;
+      }
+    }
+
+    function downloadRemotionJson() {
+      if (!latestData) return;
+      const payload = {
+        audioVoFile: "vo-narasi.wav",
+        bgmFile: "bgm-warm.mp3",
+        scenes: latestData.scenes
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "remotion-props.json";
+      a.click();
+      showToast("remotion-props.json diunduh");
+    }
+
+    function copyEl(id, msg) {
+      navigator.clipboard.writeText(document.getElementById(id).innerText);
+      showToast(msg || "Tersalin");
+    }
+
+    function copyCaption() {
+      const text = `${document.getElementById("outCaption").innerText}\n\n${document.getElementById("outTags").innerText}`;
+      navigator.clipboard.writeText(text);
+      showToast("Caption tersalin");
+    }
+  </script>
+</body>
+</html>
